@@ -8,7 +8,7 @@ Closes #
 
 ## How I tested it
 
-- [ ] `cd FloodTrack_B_Complete && python -m pytest -q tests`
+- [ ] `python -m pytest -q tests`
 
 ## Checklist
 
