@@ -6,7 +6,7 @@ Thanks for taking the time to help. Bug reports, fixes, docs and ideas are all w
 
 - For anything bigger than a small fix, open an issue first so we can agree on the approach before you spend time on it.
 - Check the [open issues](https://github.com/jahin-7/FloodTrack/issues) so you don't duplicate work.
-- Found a security problem? Don't open a public issue. Email jahinrashid7@gmail.com instead.
+- Found a security problem? Don't open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Setting up
 

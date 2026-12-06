@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security issue
-    url: mailto:jahinrashid7@gmail.com
-    about: Please report security problems privately by email, not as a public issue.
+    url: https://github.com/jahin-7/FloodTrack/security/policy
+    about: Please report security problems privately. See the security policy for how.
