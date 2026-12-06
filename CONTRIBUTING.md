@@ -10,10 +10,7 @@ Thanks for taking the time to help. Bug reports, fixes, docs and ideas are all w
 
 ## Setting up
 
-The project currently lives in the `FloodTrack_B_Complete/` folder:
-
 ```bash
-cd FloodTrack_B_Complete
 python -m pip install -r requirements.txt
 python scripts/run_pipeline.py --config config/smoke_test.yaml   # offline smoke run
 streamlit run dashboard/app.py
@@ -33,7 +30,7 @@ Real Copernicus runs need `CDSE_CLIENT_ID` / `CDSE_CLIENT_SECRET` in your enviro
 Run these before opening a PR:
 
 ```bash
-cd FloodTrack_B_Complete && python -m pytest -q tests
+python -m pytest -q tests
 ```
 
 ## Project rules
