@@ -6,35 +6,30 @@
 
 ## Phase C0 — Accounts and preparation (5–20 minutes)
 
-1. Download `FloodTrack_B_Full_Project_CDSE.zip` from ChatGPT to your computer.
-2. Create a free account at https://dataspace.copernicus.eu/ . **Do not register for Google Earth Engine.**
-3. Log in, open the **Sentinel Hub dashboard**, and create an OAuth client as shown at https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html . Save the **Client ID** and **Client Secret** somewhere private. They are not the same as your CDSE login/password.
-4. Open https://colab.research.google.com/ → **New Notebook** → **Runtime → Change runtime type → T4 GPU** (if available; CPU is sufficient for acquisition and mapping).
-5. In Colab's left sidebar, open **Secrets** (key icon) and create `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET`. Enable notebook access to both. Never paste the values into a shared notebook.
-6. Keep at least a few GB of free storage; Colab sessions can expire. Use Drive backup later.
+1. Create a free account at https://dataspace.copernicus.eu/ . **Do not register for Google Earth Engine.**
+2. Log in, open the **Sentinel Hub dashboard**, and create an OAuth client as shown at https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html . Save the **Client ID** and **Client Secret** somewhere private. They are not the same as your CDSE login/password.
+3. Open https://colab.research.google.com/ → **New Notebook** → **Runtime → Change runtime type → T4 GPU** (if available; CPU is sufficient for acquisition and mapping).
+4. In Colab's left sidebar, open **Secrets** (key icon) and create `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET`. Enable notebook access to both. Never paste the values into a shared notebook.
+5. Keep at least a few GB of free storage; Colab sessions can expire. Use Drive backup later.
 
-## Phase C1 — Extract the complete project
-
-Upload the ZIP via Colab's Files sidebar, then execute:
+## Phase C1 — Get the project
 
 ```python
+!git clone -q https://github.com/jahin-7/FloodTrack.git /content/FloodTrack
 from pathlib import Path
-from zipfile import ZipFile
-ZIP = Path('/content/FloodTrack_B_Full_Project_CDSE.zip')
-assert ZIP.exists(), f'Upload {ZIP.name} to /content first'
-with ZipFile(ZIP) as z:
-    z.extractall('/content')
-ROOT = Path('/content/FloodTrack_B_Complete')
-assert (ROOT/'README.md').exists(), 'Unexpected ZIP layout'
+ROOT = Path('/content/FloodTrack')
+assert (ROOT/'README.md').exists(), 'Clone failed'
 print('Ready:', ROOT)
 ```
 
-The ZIP contains two **ready-to-open notebooks**: `notebooks/02_Colab_Runbook.ipynb` and `notebooks/01_Kaggle_Runbook.ipynb`. This Markdown guide is the authoritative explanation.
+Coming back to an existing session? Run `!git -C /content/FloodTrack pull` instead. Downloaded scenes, OSM and outputs are gitignored, so pulling never touches them.
+
+The repo contains two **ready-to-open notebooks**: `notebooks/02_Colab_Runbook.ipynb` and `notebooks/01_Kaggle_Runbook.ipynb`. This Markdown guide is the authoritative explanation.
 
 ## Phase C2 — Install dependencies and run the offline smoke test
 
 ```python
-%cd /content/FloodTrack_B_Complete
+%cd /content/FloodTrack
 %pip install -q -r requirements.txt
 !python -m pytest -q tests
 !python scripts/run_pipeline.py --config config/smoke_test.yaml

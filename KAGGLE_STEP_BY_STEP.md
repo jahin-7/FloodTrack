@@ -2,31 +2,35 @@
 
 # Kaggle — complete step-by-step runbook (FREE CDSE, NO Earth Engine)
 
-**Goal:** use the entire FloodTrack B source ZIP in Kaggle, retrieve real Sentinel-1/2 + DEM from free **Copernicus Data Space Ecosystem (CDSE)** if Kaggle Internet is enabled, train optional flood segmentation on a separately downloaded approved dataset, create dashboard/reports and ZIP **all files**, not only outputs.
+**Goal:** run the FloodTrack repo in Kaggle, retrieve real Sentinel-1/2 + DEM from free **Copernicus Data Space Ecosystem (CDSE)** if Kaggle Internet is enabled, train optional flood segmentation on a separately downloaded approved dataset, create dashboard/reports and ZIP **all files**, not only outputs.
 
 **Important:** This is a runnable starter, not a validated trained solution. Synthetic test fixtures are NOT real Nepal results. The free CDSE general-user service has monthly quotas and requires a **Sentinel Hub OAuth client ID/secret** for Processing API requests. Kaggle Internet/GPU availability depends on account/session permissions.
 
 ## Phase K0 — Accounts and settings
 
-1. Download `FloodTrack_B_Full_Project_CDSE.zip` from ChatGPT.
-2. Create a free Copernicus account at https://dataspace.copernicus.eu/ . Open the Sentinel Hub dashboard and create an OAuth client (https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html). Save **Client ID** and **Client Secret** privately. **Do not use your account password** as the OAuth secret.
-3. In Kaggle, open https://www.kaggle.com/code → **New Notebook**.
-4. In notebook settings: enable **Internet** (for CDSE + ohsome) and choose a GPU accelerator if you plan to train the U-Net. CPU works for acquisition/baseline.
-5. Open Kaggle **Add-ons → Secrets** (wording may vary). Add secrets named `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET`. Grant notebook access. Do not print secrets.
-6. Add the project ZIP as a Kaggle **private Dataset** (Datasets → New Dataset → upload ZIP) and attach that dataset with **Add Input** to the notebook. The input directory is read-only; copy/extract into `/kaggle/working`.
+1. Create a free Copernicus account at https://dataspace.copernicus.eu/ . Open the Sentinel Hub dashboard and create an OAuth client (https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html). Save **Client ID** and **Client Secret** privately. **Do not use your account password** as the OAuth secret.
+2. In Kaggle, open https://www.kaggle.com/code → **New Notebook**.
+3. In notebook settings: enable **Internet** (for cloning the repo, CDSE and ohsome) and choose a GPU accelerator if you plan to train the U-Net. CPU works for acquisition/baseline.
+4. Open Kaggle **Add-ons → Secrets** (wording may vary). Add secrets named `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET`. Grant notebook access. Do not print secrets.
 
-## Phase K1 — Extract the whole ZIP into writable working directory
+## Phase K1 — Get the project into the writable working directory
 
 ```python
+!git clone -q https://github.com/jahin-7/FloodTrack.git /kaggle/working/FloodTrack
 from pathlib import Path
+ROOT=Path('/kaggle/working/FloodTrack')
+assert (ROOT/'README.md').exists()
+print('Project:',ROOT)
+```
+
+**No internet in this session?** Package the project in Colab (C11 writes `FloodTrack_B_All_Files.zip`), upload that as a Kaggle **private Dataset**, attach it with **Add Input**, and extract it instead. It unpacks to the same `FloodTrack/` folder:
+
+```python
 from zipfile import ZipFile
-matches=list(Path('/kaggle/input').rglob('FloodTrack_B_Full_Project_CDSE.zip'))
-assert matches, 'Attach your private Kaggle Dataset containing the project ZIP'
+matches=list(Path('/kaggle/input').rglob('FloodTrack_B_All_Files.zip'))
+assert matches, 'Attach the private Kaggle Dataset containing the ZIP from Colab'
 with ZipFile(matches[0]) as z:
     z.extractall('/kaggle/working')
-ROOT=Path('/kaggle/working/FloodTrack_B_Complete')
-assert (ROOT/'README.md').exists()
-print('Extracted project:',ROOT)
 ```
 
 The project includes `notebooks/01_Kaggle_Runbook.ipynb`, which follows this Markdown guide.
@@ -34,7 +38,7 @@ The project includes `notebooks/01_Kaggle_Runbook.ipynb`, which follows this Mar
 ## Phase K2 — Install packages and run synthetic offline tests
 
 ```python
-%cd /kaggle/working/FloodTrack_B_Complete
+%cd /kaggle/working/FloodTrack
 %pip install -q -r requirements.txt
 !python -m pytest -q tests
 !python scripts/run_pipeline.py --config config/smoke_test.yaml

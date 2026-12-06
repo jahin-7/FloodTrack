@@ -10,11 +10,11 @@ In a Colab cell:
 
 ```python
 !apt-get update -qq && apt-get install -y -qq osmium-tool
-%cd /content/FloodTrack_B_Complete
+%cd /content/FloodTrack
 !python scripts/download_osm_geofabrik.py --config config/colab_real.yaml
 ```
 
-If you used `config/case_study.yaml` instead, pass that filename. `osm_snapshot` must equal `2026-08-01` and `case_event_date` must be later. This downloads the **archived** source, verifies its Geofabrik MD5 checksum, clips the configured bbox, exports a filtered GeoJSON, and writes provenance. The large country PBF is cached outside the project; the small AOI extract and GeoJSON are inside the project ZIP.
+If you used `config/case_study.yaml` instead, pass that filename. `osm_snapshot` must equal `2026-08-01` and `case_event_date` must be later. This downloads the **archived** source, verifies its Geofabrik MD5 checksum, clips the configured bbox, exports a filtered GeoJSON, and writes provenance. The large country PBF is cached outside the project; the small AOI extract and GeoJSON are written inside the project folder.
 
 The resulting file is `data/osm/<config.name>_historical.geojson`. It is directly compatible with `scripts/run_pipeline.py --config config/colab_staged.yaml` once satellite files exist.
 
