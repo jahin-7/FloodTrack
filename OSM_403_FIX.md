@@ -5,21 +5,17 @@ regression (https://github.com/GIScience/ohsome-api/issues/346).
 
 ## Existing Colab project (preserve real satellite inputs)
 
-1. Upload the patched ZIP to `/content/FloodTrack_B_Full_Project_CDSE_OSM_FIX.zip`.
-2. Extract over the existing `/content/FloodTrack_B_Complete` directory.
-   This updates code without deleting additional downloaded satellite data.
-3. In a new cell run:
+The fallback is already in the repo. Pull the latest code; downloaded satellite
+data is gitignored, so it stays where it is:
 
 ```python
-from zipfile import ZipFile
-with ZipFile('/content/FloodTrack_B_Full_Project_CDSE_OSM_FIX.zip') as z:
-    z.extractall('/content')
-%cd /content/FloodTrack_B_Complete
+!git -C /content/FloodTrack pull
+%cd /content/FloodTrack
 !python -m pytest -q tests/test_osm_history_fallback.py
 !python scripts/download_inputs.py --config config/case_study.yaml --osm-only
 ```
 
-4. Once historical OSM is saved, use the existing staged-mode cell.
+Once historical OSM is saved, use the existing staged-mode cell.
 
 ## How the fallback works
 
